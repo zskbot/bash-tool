@@ -29,6 +29,26 @@ jobs:
       - name: Validate pinned integration registry
         run: node scripts/validate-integrations.mjs
 
+  autobot:
+    name: Validate AutoBot source (Node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Initialize pinned AutoBot source
+        run: git submodule update --init --depth 1 integrations/sources/autobot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: integrations/sources/autobot/package-lock.json
+      - name: Install AutoBot dependencies
+        run: npm ci --prefix integrations/sources/autobot --no-audit --no-fund
+      - name: Check Worker syntax and run AutoBot tests
+        run: npm run check --prefix integrations/sources/autobot
+
   validate:
     name: Validate bash-tool (Node ${{ matrix.node-version }}, AI SDK ${{ matrix.ai-sdk-major }})
     runs-on: ubuntu-latest

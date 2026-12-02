@@ -40,7 +40,7 @@ Repository write operations, branch creation, file commits, approval execution, 
 5. Confirm OAuth remains disabled until credentials are configured; do not use a successful redirect as proof that a provider connection exists.
 6. Confirm the AI plan endpoint reports its unavailable state until `AI` is configured.
 
-CI and HTTP checks must be observed on the upstream AutoBot repository or its Preview deployment. The bash-tool integration-registry job only validates the submodule URL and pinned gitlink; it does not run AutoBot's test suite or deploy AutoBot.
+CI and HTTP checks must be observed on the upstream AutoBot repository or its Preview deployment. The bash-tool CI validates the catalog, .gitmodules URL, and pinned gitlink, then initializes only the AutoBot submodule in a dedicated Node.js 22 job and runs `npm run check` (Worker syntax check plus the upstream Node test suite). It does not run the credentialed HTTP smoke workflow, mutate Preview D1, configure secrets, or deploy AutoBot.
 
 ## Upstream references
 
