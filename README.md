@@ -238,3 +238,19 @@ cat node_modules/bash-tool/dist/AGENTS.md
 ## License
 
 MIT
+
+
+## OKK Studio
+
+This repository also contains **OKK Studio** in `apps/okk-studio`: a browser-first workspace combining the just-bash interpreter, a Markdown editor with live preview, and documentation for integrating the root bash-tool package with AI SDK agents.
+
+Run the app from the monorepo root:
+
+```bash
+pnpm install
+pnpm --filter @okk/studio dev
+```
+
+The browser terminal uses just-bash with an in-memory virtual filesystem. It is not a host shell and has no network access by default. AI-provider credentials must remain server-side; use the root bash-tool package from a trusted server runtime for AI-agent execution.
+
+See [apps/okk-studio/README.md](./apps/okk-studio/README.md) for app-specific setup and security details.
