@@ -2,13 +2,25 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/okk-justbash-studio]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
+  integration-registry:
+    name: Validate integration registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate pinned integration registry
+        run: node scripts/validate-integrations.mjs
+
   validate:
-    name: Validate (Node ${{ matrix.node-version }}, AI SDK ${{ matrix.ai-sdk-major }})
+    name: Validate bash-tool (Node ${{ matrix.node-version }}, AI SDK ${{ matrix.ai-sdk-major }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -23,39 +35,27 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
-      - name: Validate pinned integration registry
-        run: node scripts/validate-integrations.mjs
-
       - uses: pnpm/action-setup@v4
         with:
           version: 9
-
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
-
       - name: Select AI SDK ${{ matrix.ai-sdk-major }}
         env:
           AI_VERSION: ${{ matrix.ai-version }}
-        run: node -e "const fs=require('node:fs'),p=require('./package.json');p.devDependencies.ai=process.env.AI_VERSION;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
-
+        run: node -e "const fs=require('node:fs'),p=require('./package.json');p.devDependencies.ai=process.env.AI_VERSION;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\\n')"
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-
       - name: Lint
         run: pnpm lint
-
       - name: Check unused
         run: pnpm knip
-
       - name: Type check
         run: pnpm typecheck
-
       - name: Build
         run: pnpm build
-
       - name: Test
         run: pnpm test:run
 
