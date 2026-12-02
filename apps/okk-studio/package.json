@@ -6,6 +6,7 @@
   "scripts": {"dev":"next dev","typecheck":"tsc --noEmit","build":"next build"},
   "dependencies": {
     "gray-matter":"^4.0.3",
+    "isomorphic-dompurify":"^2.26.0",
     "just-bash":"^3.6.1",
     "marked":"^15.0.12",
     "next":"^15.5.6",
