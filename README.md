@@ -259,7 +259,7 @@ See [apps/okk-studio/README.md](./apps/okk-studio/README.md) for app-specific se
 
 ## Unified Developer Toolchain
 
-This repository also composes ten related developer tools as **pinned Git submodules** under `integrations/sources/`. This preserves each project's upstream history, license, and runtime boundary instead of flattening unrelated applications into the published `bash-tool` package.
+This repository also composes eleven related developer tools as **pinned Git submodules** under `integrations/sources/`. This preserves each project's upstream history, license, and runtime boundary instead of flattening unrelated applications into the published `bash-tool` package.
 
 - [Integration catalog](./integrations/catalog.json)
 - [Architecture, security boundaries, and setup](./docs/architecture/integrations.md)
@@ -272,4 +272,4 @@ cd bash-tool
 node scripts/validate-integrations.mjs
 ```
 
-The root `bash-tool` package and OKK Studio remain independently buildable. Native SSH, browser automation, local Ollama, VS Code shell execution, and security-lab utilities are not bundled into the browser runtime.
+The root `bash-tool` package and OKK Studio remain independently buildable. AutoBot is included as a separate Cloudflare Pages/Worker source integration; its Preview dashboard and API are documented in [docs/integrations/autobot.md](./docs/integrations/autobot.md). The integration does not bundle AutoBot's Worker, D1 schema, OAuth credentials, or AI runtime into the browser app. Native SSH, browser automation, local Ollama, VS Code shell execution, and security-lab utilities are not bundled into the browser runtime.

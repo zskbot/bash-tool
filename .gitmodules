@@ -37,3 +37,7 @@
 [submodule "code-ollama"]
 	path = integrations/sources/code-ollama
 	url = https://github.com/zskbot/code-ollama.git
+
+[submodule "autobot"]
+	path = integrations/sources/autobot
+	url = https://github.com/WebSandBox/autobot.git

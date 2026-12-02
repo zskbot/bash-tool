@@ -39,6 +39,7 @@ Each submodule is pinned to an exact commit. Do not use `git submodule update --
 | openssh-portable | Native SSH source | Independent native build/release; never bundle server binaries into the browser app |
 | homebrew-tools | Homebrew distribution tap | Upstream-owned package metadata; no formula publishing from this monorepo |
 | code-ollama | Local Ollama coding agent | Requires a local Ollama service; no implicit server-side workspace access |
+| autobot | Cloudflare Pages dashboard + Worker API | Separate Preview Worker/D1; keep OAuth and service credentials server-side; read-only repository API until an approval-gated write subsystem is implemented |
 
 ## Licensing and provenance
 

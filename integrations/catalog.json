@@ -153,6 +153,23 @@
       "sourceCommit": "cde95b563034c95a29d19fc4eaaa9be1294d9396",
       "sourceBranch": "master",
       "ownership": "zskbot-maintained"
+    },
+    {
+      "id": "autobot",
+      "repo": "WebSandBox/autobot",
+      "branch": "main",
+      "sha": "e7933d7ad20999dfe1fead5b002b8b2d11573035",
+      "homepage": "https://preview-autobot-staging.autobot-staging-preview.pages.dev/",
+      "kind": "cloudflare-pages-preview-and-worker-api",
+      "role": "Developer automation dashboard and Cloudflare Worker API; current API scope includes auth/session, provider OAuth scaffolding, repository reads, and plan-only AI.",
+      "risk": "credentialed-repository-access-and-tenant-data",
+      "path": "integrations/sources/autobot",
+      "license": "MIT; retain upstream notices and review dependency/license changes before redistribution.",
+      "sourceCommit": "e7933d7ad20999dfe1fead5b002b8b2d11573035",
+      "sourceBranch": "main",
+      "ownership": "WebSandBox-maintained",
+      "apiPreview": "https://autobot-cloud-api-preview.websandbox-autobot-staging.workers.dev",
+      "previewStatus": "Preview-only; verify live HTTP checks before relying on runtime availability."
     }
   ]
 }
