@@ -238,3 +238,38 @@ cat node_modules/bash-tool/dist/AGENTS.md
 ## License
 
 MIT
+
+
+## OKK Studio
+
+This repository also contains **OKK Studio** in `apps/okk-studio`: a browser-first workspace combining the just-bash interpreter, a Markdown editor with live preview, and documentation for integrating the root bash-tool package with AI SDK agents.
+
+Run the app from its directory:
+
+```bash
+cd apps/okk-studio
+npm install
+npm run dev
+```
+
+The browser terminal uses just-bash with an in-memory virtual filesystem. It is not a host shell and has no network access by default. AI-provider credentials must remain server-side; use the root bash-tool package from a trusted server runtime for AI-agent execution.
+
+See [apps/okk-studio/README.md](./apps/okk-studio/README.md) for app-specific setup and security details.
+
+
+## Unified Developer Toolchain
+
+This repository also composes eleven related developer tools as **pinned Git submodules** under `integrations/sources/`. This preserves each project's upstream history, license, and runtime boundary instead of flattening unrelated applications into the published `bash-tool` package.
+
+- [Integration catalog](./integrations/catalog.json)
+- [Architecture, security boundaries, and setup](./docs/architecture/integrations.md)
+
+Clone with source integrations:
+
+```bash
+git clone --recurse-submodules https://github.com/zskbot/bash-tool.git
+cd bash-tool
+node scripts/validate-integrations.mjs
+```
+
+The root `bash-tool` package and OKK Studio remain independently buildable. AutoBot is included as a separate Cloudflare Pages/Worker source integration; its Preview dashboard and API are documented in [docs/integrations/autobot.md](./docs/integrations/autobot.md). The integration does not bundle AutoBot's Worker, D1 schema, OAuth credentials, or AI runtime into the browser app. Native SSH, browser automation, local Ollama, VS Code shell execution, and security-lab utilities are not bundled into the browser runtime.

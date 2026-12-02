@@ -1,0 +1,43 @@
+[submodule "visual-json"]
+	path = integrations/sources/visual-json
+	url = https://github.com/zskbot/visual-json.git
+
+[submodule "github-tools"]
+	path = integrations/sources/github-tools
+	url = https://github.com/zskbot/github-tools.git
+
+[submodule "issue-graph"]
+	path = integrations/sources/issue-graph
+	url = https://github.com/zskbot/issue-graph.git
+
+[submodule "starters"]
+	path = integrations/sources/starters
+	url = https://github.com/zskbot/starters.git
+
+[submodule "agent-browser"]
+	path = integrations/sources/agent-browser
+	url = https://github.com/vercel-labs/agent-browser.git
+
+[submodule "reverse-shell-generator"]
+	path = integrations/sources/reverse-shell-generator
+	url = https://github.com/zskbot/reverse-shell-generator.git
+
+[submodule "vscode-shell"]
+	path = integrations/sources/vscode-shell
+	url = https://github.com/zskbot/vscode-shell.git
+
+[submodule "openssh-portable"]
+	path = integrations/sources/openssh-portable
+	url = https://github.com/PowerShell/openssh-portable.git
+
+[submodule "homebrew-tools"]
+	path = integrations/sources/homebrew-tools
+	url = https://github.com/openai/homebrew-tools.git
+
+[submodule "code-ollama"]
+	path = integrations/sources/code-ollama
+	url = https://github.com/zskbot/code-ollama.git
+
+[submodule "autobot"]
+	path = integrations/sources/autobot
+	url = https://github.com/WebSandBox/autobot.git
