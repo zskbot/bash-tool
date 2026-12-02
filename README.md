@@ -248,7 +248,7 @@ Run the app from the monorepo root:
 
 ```bash
 pnpm install
-pnpm --filter @okk/studio dev
+cd apps/okk-studio && npm install && npm run dev
 ```
 
 The browser terminal uses just-bash with an in-memory virtual filesystem. It is not a host shell and has no network access by default. AI-provider credentials must remain server-side; use the root bash-tool package from a trusted server runtime for AI-agent execution.
