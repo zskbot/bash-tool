@@ -55,3 +55,30 @@ jobs:
 
       - name: Test
         run: pnpm test:run
+
+  
+  studio:
+    name: Validate OKK Studio (Node 22)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Type check Studio
+        run: pnpm --filter @okk/studio typecheck
+      - name: Build Studio
+        run: pnpm --filter @okk/studio build
+      - name: Upload static Preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: okk-studio-preview
+          path: apps/okk-studio/out/
+          if-no-files-found: error
+          retention-days: 7
