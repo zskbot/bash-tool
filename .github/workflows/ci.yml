@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate pinned integration registry
+        run: node scripts/validate-integrations.mjs
+
       - uses: pnpm/action-setup@v4
         with:
           version: 9

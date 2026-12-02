@@ -255,3 +255,21 @@ npm run dev
 The browser terminal uses just-bash with an in-memory virtual filesystem. It is not a host shell and has no network access by default. AI-provider credentials must remain server-side; use the root bash-tool package from a trusted server runtime for AI-agent execution.
 
 See [apps/okk-studio/README.md](./apps/okk-studio/README.md) for app-specific setup and security details.
+
+
+## Unified Developer Toolchain
+
+This repository also composes ten related developer tools as **pinned Git submodules** under `integrations/sources/`. This preserves each project's upstream history, license, and runtime boundary instead of flattening unrelated applications into the published `bash-tool` package.
+
+- [Integration catalog](./integrations/catalog.json)
+- [Architecture, security boundaries, and setup](./docs/architecture/integrations.md)
+
+Clone with source integrations:
+
+```bash
+git clone --recurse-submodules https://github.com/zskbot/bash-tool.git
+cd bash-tool
+node scripts/validate-integrations.mjs
+```
+
+The root `bash-tool` package and OKK Studio remain independently buildable. Native SSH, browser automation, local Ollama, VS Code shell execution, and security-lab utilities are not bundled into the browser runtime.
