@@ -1,5 +1,6 @@
 packages:
   - '.'
+  - 'apps/*'
 
 allowBuilds:
   '@mongodb-js/zstd': true
