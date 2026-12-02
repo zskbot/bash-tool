@@ -4,17 +4,18 @@ Browser-first developer workspace combining just-bash, Markdown editing, live pr
 
 ## Local development
 
-Run from the monorepo root:
+Run from the app directory:
 
-    pnpm install
-    pnpm --filter @okk/studio dev
+    cd apps/okk-studio
+    npm install
+    npm run dev
 
 Open http://localhost:3000.
 
 ## Validation
 
-    pnpm --filter @okk/studio typecheck
-    pnpm --filter @okk/studio build
+    npm run typecheck
+    npm run build
 
 ## Security model
 
